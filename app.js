@@ -109,7 +109,7 @@
   });
 
   const formatter = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
-  date.textContent = formatter.format(new Date());
+  date.textContent = formatter.format(new Date());\n  const welcomeDate = document.getElementById("welcome-date");\n  if (welcomeDate) welcomeDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase();
 
   const navLinks = Array.from(document.querySelectorAll(".main-nav .nav-link"));
   const sections = ["today", "activity", "limits", "devices"].map(id => document.getElementById(id)).filter(Boolean);
