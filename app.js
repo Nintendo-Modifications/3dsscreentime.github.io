@@ -8,6 +8,16 @@
   const toast = document.getElementById("toast");
   const reminderToggle = document.getElementById("reminder-toggle");
   const date = document.getElementById("today-date");
+  const dailyLimitSelect = document.getElementById("daily-limit");
+  const usageTime = document.getElementById("usage-time");
+  const heroDescription = document.getElementById("hero-description");
+  const heroRemaining = document.getElementById("hero-remaining");
+  const dailyPercent = document.getElementById("daily-percent");
+  const progressRing = document.getElementById("daily-progress-ring");
+  const remainingValue = document.getElementById("remaining-value");
+  const remainingCopy = document.getElementById("remaining-copy");
+  const allowanceProgress = document.getElementById("allowance-progress");
+  const sampleUsageMinutes = 222;
   let toastTimer;
 
   const modelLabels = {
@@ -30,6 +40,41 @@
     try { localStorage.setItem("screentime-model", model); } catch (_) {}
   }
 
+  function formatMinutes(total) {
+    const hours = Math.floor(total / 60);
+    const minutes = total % 60;
+    if (!hours) return minutes + "m";
+    return hours + "h" + (minutes ? " " + minutes + "m" : "");
+  }
+
+  function updateDailyLimit(rawValue) {
+    const options = [180, 240, 300, 360, 480];
+    const parsed = Number(rawValue);
+    const limit = options.includes(parsed) ? parsed : 300;
+    const remaining = Math.max(0, limit - sampleUsageMinutes);
+    const percent = Math.min(100, Math.round((sampleUsageMinutes / limit) * 100));
+    const hours = limit / 60;
+    const limitLabel = hours + " hour" + (hours === 1 ? "" : "s");
+
+    dailyLimitSelect.value = String(limit);
+    usageTime.textContent = formatMinutes(sampleUsageMinutes);
+    heroDescription.textContent = "of a " + limitLabel + " daily limit";
+    heroRemaining.textContent = remaining > 0
+      ? "You have " + formatMinutes(remaining) + " left today"
+      : "Today’s selected limit has been reached";
+    remainingValue.textContent = formatMinutes(remaining);
+    remainingCopy.textContent = remaining > 0
+      ? "That’s your remaining playtime for today."
+      : "Sample playtime has reached this daily limit.";
+    dailyPercent.innerHTML = percent + "<span>%</span>";
+    progressRing.style.setProperty("--progress", percent + "%");
+    progressRing.setAttribute("aria-label", percent + " percent of daily limit used");
+    progressRing.setAttribute("aria-valuenow", String(percent));
+    allowanceProgress.setAttribute("aria-valuenow", String(percent));
+    allowanceProgress.setAttribute("aria-valuetext", percent + " percent used");
+    allowanceProgress.querySelector("span").style.width = percent + "%";
+  }
+
   function openPairing() {
     if (typeof dialog.showModal === "function") {
       dialog.showModal();
@@ -49,6 +94,21 @@
   } catch (_) {}
 
   modelSelect.addEventListener("change", () => setModel(modelSelect.value));
+
+  try {
+    const savedLimit = localStorage.getItem("screentime-daily-limit");
+    if (savedLimit && [180, 240, 300, 360, 480].includes(Number(savedLimit))) {
+      dailyLimitSelect.value = savedLimit;
+    }
+  } catch (_) {}
+  updateDailyLimit(dailyLimitSelect.value);
+
+  dailyLimitSelect.addEventListener("change", () => {
+    updateDailyLimit(dailyLimitSelect.value);
+    try { localStorage.setItem("screentime-daily-limit", dailyLimitSelect.value); } catch (_) {}
+    const hours = Number(dailyLimitSelect.value) / 60;
+    announce("Daily limit set to " + hours + " hours in this preview.");
+  });
 
   codeInput.addEventListener("input", () => {
     codeInput.value = codeInput.value.replace(/[^0-9]/g, "").slice(0, 8);
@@ -109,7 +169,9 @@
   });
 
   const formatter = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
-  date.textContent = formatter.format(new Date());\n  const welcomeDate = document.getElementById("welcome-date");\n  if (welcomeDate) welcomeDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase();
+  date.textContent = formatter.format(new Date());
+  const welcomeDate = document.getElementById("welcome-date");
+  if (welcomeDate) welcomeDate.textContent = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase();
 
   const navLinks = Array.from(document.querySelectorAll(".main-nav .nav-link"));
   const sections = ["today", "activity", "limits", "devices"].map(id => document.getElementById(id)).filter(Boolean);
