@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3fa">
+  <meta name="description" content="A calmer way to understand and manage Nintendo 3DS screen time.">
+  <title>Screen Time — a little more balance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#today">Skip to main content</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#today" aria-label="Screen Time home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-name">screen<span>time</span></span>
+      </a>
+      <div class="workspace-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#today"><span class="nav-icon">◷</span><span>Overview</span><span class="nav-indicator"></span></a>
+        <a class="nav-link" href="#activity"><span class="nav-icon">▥</span><span>Activity</span></a>
+        <a class="nav-link" href="#limits"><span class="nav-icon">◉</span><span>App limits</span></a>
+        <a class="nav-link" href="#devices"><span class="nav-icon">⌘</span><span>Devices</span></a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-tip">
+        <div class="tip-orb">✦</div>
+        <p class="tip-title">Small steps count.</p>
+        <p class="tip-copy">A little balance goes a long way.</p>
+      </div>
+      <button class="profile-button" type="button" aria-label="Open settings">
+        <span class="avatar">S</span><span class="profile-copy"><strong>My family</strong><small>Personal space</small></span><span class="more-dots">···</span>
+      </button>
+    </aside>
+
+    <main class="main-content" id="today">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-name">screen<span>time</span></span></div>
+        <div class="breadcrumbs"><span>My family</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="beta-badge">BETA PREVIEW</span><div class="today-pill"><span class="live-dot"></span><span id="today-date">Today</span></div>
+          <button class="icon-button" type="button" id="notifications-button" aria-label="Notifications"><span>♧</span><i></i></button>
+          <button class="avatar avatar-small" type="button" aria-label="Open profile">S</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="welcome-date">TUESDAY, DECEMBER 1</p>
+          <h1>A little more <span>balance.</span></h1>
+          <p class="welcome-copy">A clear picture of screen time, without the guesswork.</p>
+        </div>
+        <button class="button button-primary pair-trigger" type="button"><span class="button-plus">＋</span> Pair a 3DS</button>
+      </section>
+
+      <section class="hero-grid" aria-label="Today's screen time">
+        <article class="hero-card">
+          <div class="hero-topline"><span class="hero-kicker"><span class="sparkle">✦</span> TODAY'S SCREEN TIME</span><button class="quiet-button" type="button" aria-label="More options">···</button></div>
+          <div class="hero-main">
+            <div class="hero-number-wrap"><div class="hero-number" id="usage-time">3h 42m</div><p class="hero-description" id="hero-description">of a 5 hour daily limit</p><div class="hero-change"><span class="change-arrow">↘</span> 18% less than yesterday</div></div>
+            <div class="progress-ring" id="daily-progress-ring" role="progressbar" aria-label="74 percent of daily limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><div class="ring-inner"><span class="ring-label">TIME<br>USED</span><strong id="daily-percent">74<span>%</span></strong></div></div>
+          </div>
+          <div class="hero-bottom"><span class="hero-foot-label" id="hero-remaining">You have <strong>1h 18m</strong> left today</span><span class="tiny-wave">⌁</span></div>
+        </article>
+
+        <article class="remaining-card glass">
+          <div class="remaining-icon"><span>◷</span></div>
+          <p class="card-overline">TIME LEFT TODAY</p>
+          <div class="remaining-number" id="remaining-value" aria-live="polite">1h 18m</div>
+          <p class="remaining-copy" id="remaining-copy">That’s your remaining playtime for today.</p>
+          <div class="remaining-divider"></div>
+          <div class="allowance-control"><label for="daily-limit">Daily time limit</label><select id="daily-limit" name="daily-limit" aria-label="Choose daily screen time limit"><option value="180">3 hours</option><option value="240">4 hours</option><option value="300" selected>5 hours</option><option value="360">6 hours</option><option value="480">8 hours</option></select></div>
+          <div class="allowance-track" id="allowance-progress" role="progressbar" aria-label="Daily limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><span></span></div>
+          <button class="text-action" id="break-button" type="button">Plan a break <span>↗</span></button>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel activity-panel" id="activity">
+          <div class="panel-header"><div><p class="card-overline">YOUR RHYTHM</p><h2>Weekly activity</h2></div><button class="select-pill" id="week-select" type="button">This week <span>⌄</span></button></div>
+          <div class="chart-wrap">
+            <div class="chart-y-labels"><span>5h</span><span>4h</span><span>3h</span><span>2h</span><span>1h</span><span>0</span></div>
+            <div class="chart-area">
+              <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="bars" aria-label="Weekly playtime chart">
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:48%"></span></div><span class="bar-day">M</span></div>
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:67%"></span></div><span class="bar-day">T</span></div>
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:56%"></span></div><span class="bar-day">W</span></div>
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:82%"></span></div><span class="bar-day">T</span></div>
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:61%"></span></div><span class="bar-day">F</span></div>
+                <div class="bar-group"><div class="bar-rail"><span class="bar" style="--bar:91%"></span></div><span class="bar-day">S</span></div>
+                <div class="bar-group today-bar"><div class="bar-rail"><span class="bar" style="--bar:73%"></span></div><span class="bar-day">S</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-footer"><span><i class="legend-dot"></i> Playtime</span><strong>Average <b>3h 28m</b> per day</strong></div>
+        </article>
+
+        <article class="panel device-panel" id="devices">
+          <div class="panel-header"><div><p class="card-overline">CONNECTED DEVICE</p><h2>Your 3DS</h2></div><button class="quiet-button" type="button" aria-label="Device options">···</button></div>
+          <div class="device-visual">
+            <div class="console"><div class="console-screen"><div class="screen-glow"></div><span class="console-star">✦</span></div><div class="console-hinge"></div><div class="console-lower"><i></i><i></i><i></i><i></i><b></b></div></div>
+            <span class="device-orbit orbit-one"></span><span class="device-orbit orbit-two"></span>
+          </div>
+          <div class="device-info"><div><strong id="device-name">New 3DS XL</strong><span><i class="status-dot"></i><span id="device-status">Ready to pair</span></span></div><button class="device-action pair-trigger" type="button" aria-label="Pair device">＋</button></div>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel limits-panel" id="limits">
+          <div class="panel-header"><div><p class="card-overline">A LITTLE STRUCTURE</p><h2>App limits</h2></div><button class="text-action compact" id="edit-limits" type="button">Edit limits <span>↗</span></button></div>
+          <div class="limit-list">
+            <div class="limit-row"><span class="app-icon game-icon">✦</span><span class="limit-name"><strong>Games</strong><small>Most played category</small></span><span class="limit-time">2h 48m <small>/ 4h</small></span><div class="limit-meter"><i style="--meter:70%;--meter-color:#9b87ef"></i></div><span class="limit-state">On track</span></div>
+            <div class="limit-row"><span class="app-icon social-icon">◌</span><span class="limit-name"><strong>Social</strong><small>Friends & messages</small></span><span class="limit-time">34m <small>/ 1h</small></span><div class="limit-meter"><i style="--meter:57%;--meter-color:#68c9b0"></i></div><span class="limit-state">On track</span></div>
+            <div class="limit-row"><span class="app-icon other-icon">⌁</span><span class="limit-name"><strong>Other</strong><small>Everything else</small></span><span class="limit-time">20m <small>/ 1h</small></span><div class="limit-meter"><i style="--meter:33%;--meter-color:#f4b36d"></i></div><span class="limit-state">On track</span></div>
+          </div>
+        </article>
+
+        <article class="panel nudge-panel">
+          <div class="nudge-top"><div><p class="card-overline">A GENTLE NUDGE</p><h2>Little reminders,<br>right on time.</h2></div><div class="bell-art" aria-hidden="true"><span class="bell-halo"></span><span class="bell-body">♧</span><i class="bell-spark spark-a">✦</i><i class="bell-spark spark-b">✧</i></div></div>
+          <p class="nudge-copy">Get a heads-up before time is up, so there’s room to wrap up.</p>
+          <div class="nudge-footer"><span class="toggle-label"><i class="toggle-dot"></i> Gentle reminders</span><button class="toggle-switch on" type="button" id="reminder-toggle" role="switch" aria-checked="true" aria-label="Toggle gentle reminders"><span></span></button></div>
+        </article>
+      </section>
+
+      <footer class="footer-note"><span class="footer-check">✓</span><span>This preview uses sample activity. Pairing and device sync aren’t connected yet.</span><a href="#devices">Learn more <b>↗</b></a></footer>
+    </main>
+  </div>
+
+  <dialog class="pair-dialog" id="pair-dialog">
+    <form method="dialog" class="dialog-dismiss"><button class="dialog-close" aria-label="Close" value="cancel">×</button></form>
+    <div class="dialog-orb">⌘</div>
+    <p class="card-overline">CONNECT YOUR CONSOLE</p>
+    <h2>Let’s pair your 3DS.</h2>
+    <p class="dialog-copy">Choose your model, then enter the pairing number shown during setup on your console.</p>
+    <form id="pair-form">
+      <label for="model-choice">Your 3DS model</label>
+      <select id="model-choice" name="model">
+        <option value="new3ds">New Nintendo 3DS</option>
+        <option value="new3dsxl" selected>New Nintendo 3DS XL</option>
+      </select>
+      <label for="pair-code">Pairing number</label>
+      <input id="pair-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••" aria-describedby="pair-help">
+      <small id="pair-help">Your pairing code is only used in this demo and isn’t sent anywhere.</small>
+      <button class="button button-primary dialog-submit" type="submit">Continue <span>→</span></button>
+    </form>
+    <div class="dialog-footnote"><span class="lock-icon">◇</span> Your family, your rules. Always.</div>
+  </dialog>
+  <nav class="bottom-nav" aria-label="Quick navigation"><a class="active" href="#today"><span>◷</span>Today</a><a href="#activity"><span>▥</span>Activity</a><a href="#limits"><span>◉</span>Limits</a><a href="#devices"><span>⌘</span>Devices</a></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
